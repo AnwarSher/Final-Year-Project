@@ -1,0 +1,682 @@
+/* ==========================================
+   CHAMBERS DIRECTORY — Professional Lawyer Card
+   Luxury editorial aesthetic · Gold & charcoal palette
+   All class names preserved for JSX compatibility
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap');
+
+/* ── Design Tokens ──────────────────────────────────────────── */
+:root {
+  --c-ink:       #0d0f0e;
+  --c-charcoal:  #1e2220;
+  --c-slate:     #4a4f4c;
+  --c-mist:      #8a908c;
+  --c-silver:    #c8cdc9;
+  --c-stone:     #e4e7e4;
+  --c-cream:     #f6f5f0;
+  --c-white:     #ffffff;
+  --c-gold:      #9a7d4a;
+  --c-gold-lt:   #c4a265;
+  --c-gold-dk:   #7d6438;
+  --c-gold-dim:  rgba(154,125,74,.12);
+  --c-gold-rule: rgba(154,125,74,.22);
+  --c-teal:      #16a085;
+  --c-green:     #22c55e;
+  --c-red:       #e74c3c;
+
+  --c-shadow-sm:   0 2px 10px rgba(13,15,14,.06);
+  --c-shadow-md:   0 4px 24px rgba(13,15,14,.09);
+  --c-shadow-lg:   0 12px 48px rgba(13,15,14,.13);
+  --c-shadow-gold: 0 10px 36px rgba(154,125,74,.30);
+
+  --c-serif:   'EB Garamond', Georgia, serif;
+  --c-display: 'Cormorant Garamond', Georgia, serif;
+  --c-sans:    'Jost', system-ui, sans-serif;
+
+  --c-t-fast:   0.15s ease;
+  --c-t-base:   0.25s ease;
+  --c-t-slow:   0.4s ease;
+  --c-t-spring: 0.45s cubic-bezier(.34,1.56,.64,1);
+
+  --c-r-sm:   4px;
+  --c-r-md:   8px;
+  --c-r-lg:   14px;
+  --c-r-xl:   20px;
+  --c-r-full: 9999px;
+}
+
+/* ── Keyframes ──────────────────────────────────────────────── */
+@keyframes plc-rise    { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+@keyframes plc-left    { from{opacity:0;transform:translateX(-14px)} to{opacity:1;transform:none} }
+@keyframes plc-fade    { from{opacity:0} to{opacity:1} }
+@keyframes plc-pulse-g { 0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5)} 50%{box-shadow:0 0 0 7px rgba(34,197,94,0)} }
+@keyframes plc-pulse-r { 0%,100%{box-shadow:0 0 0 0 rgba(231,76,60,.4)} 50%{box-shadow:0 0 0 6px rgba(231,76,60,0)} }
+@keyframes plc-shimmer { 0%{transform:translateX(-100%)} 100%{transform:translateX(300%)} }
+@keyframes plc-heart   { 0%{transform:scale(.8)} 50%{transform:scale(1.25)} 100%{transform:scale(1)} }
+@keyframes plc-gold-glow { 0%,100%{box-shadow:var(--c-shadow-gold)} 50%{box-shadow:var(--c-shadow-gold),0 0 40px rgba(154,125,74,.4)} }
+@keyframes plc-tag-pop { from{opacity:0;transform:scale(.92) translateY(6px)} to{opacity:1;transform:none} }
+@keyframes plc-border  { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+
+/* =============================================================
+   CARD SHELL
+   ============================================================= */
+.professional-lawyer-card {
+  background: var(--c-white);
+  border-radius: var(--c-r-xl);
+  padding: 0;                     /* padding now handled by inner sections */
+  box-shadow: var(--c-shadow-md);
+  border: 1px solid var(--c-stone);
+  transition:
+    transform var(--c-t-slow),
+    box-shadow var(--c-t-slow),
+    border-color var(--c-t-base);
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-family: var(--c-sans);
+  animation: plc-rise .55s cubic-bezier(.2,1,.3,1) both;
+}
+
+/* Running gold top border on hover */
+.professional-lawyer-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--c-gold), var(--c-gold-lt), var(--c-gold));
+  background-size: 200%;
+  background-position: -200% 0;
+  transition: background-position .7s ease;
+  z-index: 4;
+  opacity: 1;                      /* always show rule — just animate position */
+}
+
+/* Gold left accent bar */
+.professional-lawyer-card::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--c-gold), var(--c-gold-lt), transparent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--c-t-slow);
+  z-index: 4;
+}
+
+.professional-lawyer-card:hover {
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: var(--c-shadow-lg), 0 0 0 1px var(--c-gold-rule);
+  border-color: rgba(154,125,74,.3);
+  cursor: pointer;
+}
+.professional-lawyer-card:hover::before { background-position: 200% 0; }
+.professional-lawyer-card:hover::after  { transform: scaleY(1); }
+
+/* =============================================================
+   HEADER BAND (replaces plain white padding at top)
+   ============================================================= */
+.professional-lawyer-card .card-band {
+  width: 100%;
+  height: 60px;
+  background: var(--c-charcoal);
+  position: relative;
+  flex-shrink: 0;
+}
+.professional-lawyer-card .card-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(154,125,74,.14) 0%, transparent 55%);
+}
+
+/* =============================================================
+   VERIFIED BADGE
+   ============================================================= */
+.verified-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(34,197,94,.15);
+  border: 1px solid rgba(34,197,94,.3);
+  color: #15803d;
+  padding: 5px 12px;
+  border-radius: var(--c-r-full);
+  font-family: var(--c-sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 5;
+  animation: plc-left .45s ease both;
+}
+.verified-badge svg { font-size: 10px; color: var(--c-green); }
+
+/* =============================================================
+   FAVOURITE BUTTON
+   ============================================================= */
+.favorite-btn {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition:
+    background var(--c-t-base),
+    border-color var(--c-t-base),
+    transform var(--c-t-spring),
+    box-shadow var(--c-t-base);
+}
+.favorite-btn:hover {
+  transform: scale(1.15);
+  background: rgba(231,76,60,.15);
+  border-color: rgba(231,76,60,.35);
+  box-shadow: 0 4px 14px rgba(231,76,60,.2);
+}
+.heart-empty {
+  color: rgba(255,255,255,.45);
+  font-size: 15px;
+  transition: color var(--c-t-base);
+}
+.favorite-btn:hover .heart-empty { color: var(--c-red); }
+.heart-filled {
+  color: var(--c-red);
+  font-size: 15px;
+  animation: plc-heart .35s ease;
+}
+
+/* =============================================================
+   LAWYER PHOTO CONTAINER
+   ============================================================= */
+.lawyer-photo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px 16px;
+  position: relative;
+  margin-top: -44px;   /* overlaps the band */
+  z-index: 2;
+  margin-bottom: 0;
+}
+
+.photo-wrapper {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 14px;
+}
+
+.lawyer-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  /* Double-ring: inner white + outer stone */
+  box-shadow: 0 0 0 4px var(--c-white), 0 0 0 7px var(--c-stone), var(--c-shadow-md);
+  display: block;
+  transition: transform var(--c-t-spring), box-shadow var(--c-t-base);
+}
+.professional-lawyer-card:hover .lawyer-photo {
+  transform: scale(1.07) translateY(-4px);
+  box-shadow: 0 0 0 4px var(--c-white), 0 0 0 7px var(--c-gold-rule), var(--c-shadow-gold);
+}
+
+/* Photo hover overlay */
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(30,34,32,.82), rgba(154,125,74,.75));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--c-t-base);
+}
+.professional-lawyer-card:hover .photo-overlay { opacity: 1; }
+.overlay-icon {
+  color: var(--c-white);
+  font-size: 28px;
+  animation: plc-fade .3s ease;
+}
+
+/* =============================================================
+   STATUS INDICATOR
+   ============================================================= */
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: var(--c-r-full);
+  font-family: var(--c-sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.status-indicator.available {
+  background: rgba(34,197,94,.08);
+  color: #15803d;
+  border: 1px solid rgba(34,197,94,.22);
+}
+.status-indicator.busy {
+  background: rgba(231,76,60,.08);
+  color: #b91c1c;
+  border: 1px solid rgba(231,76,60,.2);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.status-indicator.available .status-dot {
+  background: var(--c-green);
+  animation: plc-pulse-g 2.5s ease-in-out infinite;
+}
+.status-indicator.busy .status-dot {
+  background: var(--c-red);
+  animation: plc-pulse-r 2.5s ease-in-out infinite;
+}
+
+/* =============================================================
+   LAWYER INFO BLOCK
+   ============================================================= */
+.lawyer-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 22px;
+  text-align: center;
+}
+
+/* Gold rule divider between photo and info */
+.lawyer-info::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--c-gold), transparent);
+  margin: 0 auto 2px;
+  transition: width var(--c-t-slow);
+}
+.professional-lawyer-card:hover .lawyer-info::before { width: 60px; }
+
+.lawyer-name {
+  font-family: var(--c-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--c-ink);
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -.2px;
+  transition: color var(--c-t-base);
+}
+.professional-lawyer-card:hover .lawyer-name { color: var(--c-gold); }
+
+.lawyer-specialization {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--c-mist);
+  font-family: var(--c-sans);
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+.spec-icon { color: var(--c-gold); font-size: 12px; }
+
+/* =============================================================
+   RATING
+   ============================================================= */
+.lawyer-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.stars-container { display: flex; gap: 2px; }
+
+.star-icon {
+  font-size: 13px;
+  transition: transform var(--c-t-spring);
+}
+.star-icon.filled  { color: var(--c-gold); }
+.star-icon.half    { color: var(--c-gold-lt); opacity: .75; }
+.star-icon.empty   { color: var(--c-stone); }
+.professional-lawyer-card:hover .star-icon.filled { transform: scale(1.15); }
+
+.rating-value {
+  font-family: var(--c-display);
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--c-gold);
+  letter-spacing: -.2px;
+}
+.rating-count {
+  font-family: var(--c-sans);
+  font-size: .72rem;
+  color: var(--c-mist);
+}
+
+/* =============================================================
+   LOCATION
+   ============================================================= */
+.lawyer-location {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--c-slate);
+  font-family: var(--c-sans);
+  font-size: .78rem;
+  font-weight: 500;
+}
+.location-icon { color: var(--c-gold); font-size: 11px; }
+
+/* =============================================================
+   EXPERIENCE BADGE
+   ============================================================= */
+.lawyer-experience {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0;
+}
+.experience-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--c-sans);
+  font-size: .67rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--c-slate);
+  background: var(--c-cream);
+  border: 1px solid var(--c-stone);
+  padding: 5px 13px;
+  border-radius: var(--c-r-sm);
+  transition:
+    background var(--c-t-base),
+    color var(--c-t-base),
+    border-color var(--c-t-base);
+}
+.professional-lawyer-card:hover .experience-badge {
+  background: var(--c-gold-dim);
+  border-color: var(--c-gold-rule);
+  color: var(--c-gold);
+}
+
+/* =============================================================
+   PRACTICE AREAS
+   ============================================================= */
+.practice-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.practice-tag {
+  font-family: var(--c-sans);
+  font-size: .63rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  padding: 4px 10px;
+  background: var(--c-stone);
+  color: var(--c-slate);
+  border-radius: var(--c-r-sm);
+  border: 1px solid transparent;
+  transition:
+    background var(--c-t-base),
+    color var(--c-t-base),
+    border-color var(--c-t-base),
+    transform var(--c-t-spring);
+  animation: plc-tag-pop .4s ease both;
+}
+.practice-tag:nth-child(2) { animation-delay: .05s; }
+.practice-tag:nth-child(3) { animation-delay: .10s; }
+.practice-tag:nth-child(4) { animation-delay: .15s; }
+.practice-tag:nth-child(5) { animation-delay: .20s; }
+
+.practice-tag:hover {
+  background: var(--c-gold-dim);
+  color: var(--c-gold);
+  border-color: var(--c-gold-rule);
+  transform: translateY(-2px) scale(1.04);
+}
+.practice-tag.more {
+  background: var(--c-charcoal);
+  color: rgba(255,255,255,.6);
+  border-color: transparent;
+  letter-spacing: .08em;
+}
+.practice-tag.more:hover {
+  background: var(--c-ink);
+  color: var(--c-gold-lt);
+  border-color: transparent;
+}
+
+/* =============================================================
+   QUICK ACTIONS
+   ============================================================= */
+.quick-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 4px 0;
+}
+.quick-action-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--c-r-md);
+  background: var(--c-cream);
+  border: 1px solid var(--c-stone);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--c-mist);
+  font-size: 14px;
+  position: relative;
+  overflow: hidden;
+  transition:
+    background var(--c-t-base),
+    border-color var(--c-t-base),
+    color var(--c-t-base),
+    transform var(--c-t-spring),
+    box-shadow var(--c-t-base);
+}
+/* shimmer sweep */
+.quick-action-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent);
+  transform: translateX(-150%);
+  transition: transform .5s ease;
+}
+.quick-action-btn:hover::before { transform: translateX(350%); }
+.quick-action-btn:hover {
+  background: var(--c-charcoal);
+  color: var(--c-gold-lt);
+  border-color: var(--c-charcoal);
+  transform: translateY(-3px);
+  box-shadow: var(--c-shadow-md);
+}
+.quick-action-btn:active { transform: scale(.96); }
+
+/* =============================================================
+   FEE ROW  (teal-tinted, visually distinct)
+   ============================================================= */
+.fee-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 22px;
+  padding: 9px 14px;
+  background: rgba(22,160,133,.07);
+  border: 1px solid rgba(22,160,133,.18);
+  border-radius: var(--c-r-sm);
+  transition: background var(--c-t-base);
+}
+.professional-lawyer-card:hover .fee-row { background: rgba(22,160,133,.13); }
+.fee-label {
+  font-family: var(--c-sans);
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--c-mist);
+}
+.fee-value {
+  font-family: var(--c-display);
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--c-teal);
+  letter-spacing: -.1px;
+}
+
+/* =============================================================
+   VIEW PROFILE BUTTON  (was purple gradient, now charcoal→gold)
+   ============================================================= */
+.view-profile-btn {
+  width: calc(100% - 44px);
+  margin: 8px 22px 22px;
+  padding: 13px 22px;
+  background: var(--c-charcoal);
+  color: var(--c-white);
+  border: none;
+  border-radius: var(--c-r-md);
+  font-family: var(--c-sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: auto;           /* pushes to bottom of flex column */
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--c-shadow-sm);
+  transition:
+    background var(--c-t-base),
+    box-shadow var(--c-t-base),
+    transform var(--c-t-spring);
+}
+/* Gold shimmer sweep on hover */
+.view-profile-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(196,162,101,.2), transparent);
+  transform: translateX(-150%);
+  transition: transform .6s ease;
+}
+.view-profile-btn:hover::before { transform: translateX(400%); }
+.view-profile-btn:hover {
+  background: var(--c-ink);
+  box-shadow: var(--c-shadow-md);
+  transform: translateY(-2px);
+  animation: plc-gold-glow 2s ease infinite;
+}
+.view-profile-btn:active { transform: translateY(0) scale(.98); animation: none; }
+
+.btn-icon {
+  transition: transform var(--c-t-spring);
+}
+.view-profile-btn:hover .btn-icon { transform: translateX(5px); }
+
+/* =============================================================
+   CONTACT ROW (email/phone links below main button)
+   ============================================================= */
+.contact-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0 22px 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--c-stone);
+}
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: var(--c-sans);
+  font-size: .67rem;
+  color: var(--c-mist);
+  text-decoration: none;
+  padding: 3px 0;
+  transition: color var(--c-t-base), transform var(--c-t-base);
+}
+.contact-link svg { color: var(--c-gold); flex-shrink: 0; }
+.contact-link:hover { color: var(--c-gold); transform: translateX(3px); }
+
+/* =============================================================
+   RESPONSIVE
+   ============================================================= */
+@media (max-width: 768px) {
+  .photo-wrapper           { width: 76px; height: 76px; }
+  .lawyer-name             { font-size: 1.05rem; }
+  .lawyer-specialization,
+  .lawyer-location         { font-size: .75rem; }
+  .quick-action-btn        { width: 36px; height: 36px; }
+  .view-profile-btn        { font-size: 8.5px; }
+}
+
+@media (max-width: 576px) {
+  .photo-wrapper   { width: 70px; height: 70px; }
+  .lawyer-name     { font-size: 1rem; }
+  .practice-tag    { font-size: .6rem; padding: 3px 8px; }
+  .view-profile-btn { padding: 12px 16px; }
+}
+
+/* =============================================================
+   ACCESSIBILITY
+   ============================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 3px;
+  border-radius: var(--c-r-sm);
+}
+
+@media (hover:none) and (pointer:coarse) {
+  .favorite-btn,
+  .quick-action-btn,
+  .view-profile-btn { min-height: 44px; }
+}

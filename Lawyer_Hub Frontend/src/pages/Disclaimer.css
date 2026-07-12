@@ -1,0 +1,192 @@
+/* ==========================================
+   DISCLAIMER PAGE – LEGAL & PROFESSIONAL
+   ========================================== */
+
+.disclaimer-page {
+  padding: 60px 0;
+  background: linear-gradient(135deg, #f9fafb 0%, #eef2f7 100%);
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.disclaimer-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header */
+.disclaimer-header {
+  text-align: center;
+  margin-bottom: 48px;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.disclaimer-header h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #1a202c;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.disclaimer-header h1::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-radius: 2px;
+}
+
+/* Important Alert */
+.disclaimer-alert {
+  background: #fff8e6;
+  border: 1.5px solid #f6c344;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 36px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: 0 4px 12px rgba(246, 195, 68, 0.15);
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.disclaimer-alert i {
+  color: #f6c344;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.disclaimer-alert strong {
+  color: #b7791f;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.disclaimer-alert p {
+  margin: 0;
+  color: #744210;
+  line-height: 1.6;
+}
+
+/* Sections */
+.disclaimer-section {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 28px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.7s ease-out;
+}
+
+.disclaimer-section:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+.disclaimer-section h3 {
+  font-size: 1.5rem;
+  color: #2d3748;
+  margin: 0 0 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.disclaimer-section h3::before {
+  content: '';
+  width: 5px;
+  height: 24px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.disclaimer-section p {
+  margin: 0;
+  color: #4a5568;
+  line-height: 1.75;
+  font-size: 1rem;
+}
+
+/* Footer Note */
+.disclaimer-footer {
+  text-align: center;
+  margin-top: 48px;
+  padding: 24px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  color: #718096;
+  font-size: 0.95rem;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 992px) {
+  .disclaimer-header h1 {
+    font-size: 2.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .disclaimer-page {
+    padding: 40px 0;
+  }
+
+  .disclaimer-container {
+    padding: 0 16px;
+  }
+
+  .disclaimer-alert {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .disclaimer-alert i {
+    margin-bottom: 8px;
+  }
+
+  .disclaimer-section {
+    padding: 24px;
+  }
+
+  .disclaimer-header h1 {
+    font-size: 2.1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .disclaimer-header h1 {
+    font-size: 1.9rem;
+  }
+
+  .disclaimer-section h3 {
+    font-size: 1.35rem;
+  }
+
+  .disclaimer-section h3::before {
+    height: 20px;
+  }
+}
